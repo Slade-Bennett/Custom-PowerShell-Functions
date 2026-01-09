@@ -1,0 +1,89 @@
+================================================================================
+                    POWERSHELL FUNCTION LIBRARY - QUICK REFERENCE
+================================================================================
+
+NETWORK-IP-UTILITIES
+--------------------
+  ConvertFrom-CIDR         Convert CIDR (24) to subnet mask (255.255.255.0)
+  Get-UsableHosts          Get all usable host IPs in a subnet
+  Get-IPRange              Generate IP list from start to end
+  ConvertFrom-NetworkInput Parse CIDR/range/object to standard format
+
+NETWORK-TESTING
+---------------
+  Invoke-HostPing          Parallel ping with runspaces (fast!)
+  Test-HostConnectivity    Simple ping test
+  Test-HostnameValid       DNS resolution check
+  Test-RemoteConnection    WinRM/PSRemoting availability check
+
+EXCEL-COM-OPERATIONS
+--------------------
+  New-ExcelSession         Create Excel COM object
+  Close-ExcelSession       Close Excel and cleanup COM
+  Get-ExcelWorkbook        Open/create workbook
+  Read-ExcelSheet          Read worksheet to PSCustomObject[]
+  Write-ExcelSheet         Write PSCustomObject[] to worksheet
+  Close-ExcelWorkbook      Save and close workbook
+
+REPORT-GENERATION
+-----------------
+  Export-HtmlReport        Interactive HTML with charts
+  Export-JsonReport        Structured JSON output
+  Export-XmlReport         XML output
+  Export-CsvReport         Simple CSV export
+
+EMAIL-NOTIFICATIONS
+-------------------
+  Send-EmailNotification   SMTP email with attachments
+
+DATABASE-OPERATIONS
+-------------------
+  Test-DatabaseConnection  Test SQL Server connectivity
+  Initialize-DatabaseSchema Create database tables
+  Export-DatabaseResults   Insert results to database
+
+SYSTEM-ADMINISTRATION
+---------------------
+  Test-Administrator       Check admin privileges
+  Test-PendingReboot       Check for pending reboot
+  Test-BitLockerCapability Check BitLocker availability
+  Suspend-BitLockerProtection Suspend BitLocker for N reboots
+
+LOGGING-DISPLAY
+---------------
+  Write-Log                Log to file and console with colors
+  New-LogFile              Create timestamped log file
+  Show-Progress            Progress bar with ETA
+
+================================================================================
+                              HOW TO USE
+================================================================================
+
+METHOD 1: Dot-source individual functions
+-----------------------------------------
+  . "C:\...\PowerShell-Functions\Network-IP-Utilities\Get-UsableHosts.ps1"
+  $hosts = Get-UsableHosts -IP "10.0.0.0" -SubnetMask "255.255.255.0"
+
+METHOD 2: Import entire module
+------------------------------
+  Import-Module "C:\...\PowerShell-Functions\PowerShellFunctions.psm1"
+  # Now all functions are available
+
+================================================================================
+                           COMMON COMBINATIONS
+================================================================================
+
+NETWORK SCAN COMBO:
+  ConvertFrom-CIDR + Get-UsableHosts + Invoke-HostPing + Export-HtmlReport
+
+EXCEL PROCESSING COMBO:
+  New-ExcelSession + Get-ExcelWorkbook + Read-ExcelSheet +
+  Write-ExcelSheet + Close-ExcelWorkbook + Close-ExcelSession
+
+ADMIN SCRIPT COMBO:
+  Test-Administrator + New-LogFile + Write-Log + Show-Progress
+
+REMOTE OPERATIONS COMBO:
+  Test-HostnameValid + Test-HostConnectivity + Test-RemoteConnection
+
+================================================================================
