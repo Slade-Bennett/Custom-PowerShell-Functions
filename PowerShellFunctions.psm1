@@ -73,7 +73,13 @@ $functions = @(
     # Logging-Display
     'Write-Log',
     'New-LogFile',
-    'Show-Progress'
+    'Show-Progress',
+
+    # Custom Default Installers
+    'Install-MsiPackage',
+    'Install-ExePackage',
+    'Install-MsixPackage',
+    'Install-Package'
 )
 
 Export-ModuleMember -Function $functions
